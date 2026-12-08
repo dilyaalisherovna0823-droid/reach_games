@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 3: контрольные вопросы — версия с крупным шрифтом</title>
+<style>
+:root{--bg:#faf7f0;--card:#fff;--ink:#1f2328;--muted:#5b6470;--line:#ddd6c8;--accent:#2f6f4f;--accent-ink:#fff;--good:#1d7a46;--good-soft:#e5f4ea;--bad:#b3261e;--bad-soft:#fbe9e7;--fs:17px}
+html.a11y{--fs:22px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html.a11y body{font-weight:500}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 16px}
+.logo{margin:0;font-weight:700}.logo small{display:block;font-weight:400;color:var(--muted);font-size:.85em}
+h1{font-size:1.5em;margin:22px 0 6px}h2{font-size:1.2em;margin:28px 0 8px;padding-top:8px;border-top:3px solid var(--accent)}
+h3{font-size:1.05em;margin:6px 0 10px}
+.btn{font:inherit;border:2px solid var(--accent);background:var(--card);color:var(--accent);border-radius:8px;padding:.4em .9em;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #f0a000;outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.card-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.tag{font-size:.78em;border:1px solid var(--line);border-radius:99px;padding:1px 9px;color:var(--muted)}
+.note{color:var(--muted);font-size:.9em}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}td.c,th.c{text-align:center}td.num,th.num{text-align:right;white-space:nowrap}
+tr.good td{background:var(--good-soft)}tr.bad td{background:var(--bad-soft)}
+input[type=text],textarea,select{font:inherit;width:100%;border:2px solid var(--line);border-radius:8px;padding:.4em .6em;background:var(--card);color:var(--ink)}
+textarea{min-height:6em}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:.6em;align-items:flex-start;border:2px solid var(--line);border-radius:8px;padding:.45em .7em;cursor:pointer}
+.opt input{width:1.2em;height:1.2em;margin-top:.25em;flex:none}
+.opt.good{border-color:var(--good);background:var(--good-soft)}.opt.bad{border-color:var(--bad);background:var(--bad-soft)}.opt.miss{border-color:var(--good);border-style:dashed}
+ol.seq{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+ol.seq li{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:8px;padding:.4em .6em}
+ol.seq li.good{border-color:var(--good);background:var(--good-soft)}ol.seq li.bad{border-color:var(--bad);background:var(--bad-soft)}
+ol.seq .n{font-weight:700;min-width:1.4em}ol.seq .t{flex:1}ol.seq .mv{display:flex;gap:4px}
+ol.seq .mv button{font:inherit;min-width:2.2em;border:2px solid var(--accent);background:var(--card);color:var(--accent);border-radius:6px;cursor:pointer}
+.fb{margin-top:10px;padding:8px 10px;border-radius:8px}.fb.good{background:var(--good-soft);border-left:5px solid var(--good)}.fb.bad{background:var(--bad-soft);border-left:5px solid var(--bad)}
+.right{font-size:.88em;color:var(--good);font-weight:600;margin-top:3px}
+.model{margin-top:8px;padding:8px 10px;border:1px dashed var(--good);border-radius:8px}
+.rate{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.pill{font-weight:700;white-space:nowrap;border-radius:99px;padding:2px 10px;border:2px solid var(--line)}
+.pill.ok{border-color:var(--good);color:var(--good)}.pill.no{border-color:var(--bad);color:var(--bad)}
+.hidden{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+footer{color:var(--muted);font-size:.85em;padding:24px 16px 40px}
+@media (max-width:560px){header{position:static}h1{font-size:1.25em}.card{padding:12px}.card-h{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="logo">Глава 3 · Контрольные вопросы · крупный шрифт<small>Курс «Речь ребёнка от 0 до 3 лет» для родителей</small></p>
+  <div class="actions" style="margin:0">
+    <button class="btn" id="a11y" type="button" aria-pressed="false">Крупный шрифт</button>
+    <button class="btn" id="reset" type="button">Начать заново</button>
+  </div>
+</div></header>
+<main class="wrap" id="main" tabindex="-1"></main>
+<div id="live" class="sr" aria-live="polite"></div>
+<footer class="wrap">Курс «Речь ребёнка от 0 до 3 лет» · автор: Боймуродова Дилафруз · Ответы сохраняются только в этом браузере.</footer>
+<script>
+const KEY="rech-m3-oop-6";
+const TYPES={fill:"Вписать ответ",tf:"Верно / неверно",cls:"Классификация",match:"Сопоставление",one:"Один ответ",many:"Несколько ответов",order:"Последовательность",open:"Открытый ответ"};
+const BLOOM=["Запоминание","Понимание","Применение","Анализ","Оценка","Создание"];
+const SUBS={"3.1":"Речевая среда в семье","3.2":"План коррекционных упражнений","3.3":"Дневник занятий и оценка динамики"};
+const PASS=4;
+const ITEMS=[
+ {s:"3.1",b:"Понимание",t:"match",q:"Сопоставьте приём общения и пример",rows:[
+  {l:"Комментируйте свои действия",a:"«Я режу яблоко. Вот кусочек»"},{l:"Добавляйте одно слово",a:"«Да, красная машина. Машина едет»"},{l:"Повторяйте правильно, не исправляя",a:"«Да, вкусная конфета»"},{l:"Давайте выбор вместо «скажи!»",a:"«Тебе яблоко или банан?»"},{l:"Создавайте повод попросить",a:"Игрушка лежит повыше: «Что ты хочешь? Мяч?»"}],fb:"Каждый приём даёт ребёнку образец речи или повод сказать самому."},
+ {s:"3.1",b:"Анализ",t:"cls",labels:["Помогает","Мешает"],q:"Что помогает речи дома, а что мешает?",rows:[
+  {l:"Книжки и игрушки на уровне глаз ребёнка",a:0},{l:"Музыка или телевизор работают фоном",a:1},{l:"Менять игрушки раз в 1–2 недели",a:0},{l:"Слишком много игрушек сразу",a:1},{l:"Семейный фотоальбом",a:0},{l:"Взрослые угадывают всё без слов",a:1}],fb:"Фоновый звук, избыток игрушек и угадывание без слов лишают ребёнка повода говорить."},
+ {s:"3.2",b:"Анализ",t:"order",q:"Расставьте упражнения на слуховое внимание от самого простого к самому сложному",order:["«Где звенит?»: малыш поворачивает голову на звук","«Что звучит?» с 2 игрушками","«Что звучит?» с 3–4 предметами","«Найди картинку» с похожими словами: «мишка — миска»"],fb:"Сначала найти звук, потом различать 2 звука, затем больше звуков и, наконец, похожие слова."},
+ {s:"3.2",b:"Оценка",t:"many",q:"В каких случаях нужно обратиться к специалисту, а не только заниматься дома?",opts:["Не реагирует на звуки","Ребёнок не может повторить простые движения губ и языка","За 2–3 месяца занятий не появилось новых слов","Один раз отказался от гимнастики","Сильное слюнотечение","В выходные не занимались"],a:[0,1,2,4],fb:"Разовый отказ и пропуск выходных — обычное дело. Остальные признаки — повод показать ребёнка специалисту."},
+ {s:"3.3",b:"Анализ",t:"cls",labels:["Продолжать занятия","К специалисту","Сразу к врачу"],q:"Что видно в отчёте платформы, и что делать?",rows:[
+  {l:"Нет изменений 2–3 месяца",a:1},{l:"Рост во всех разделах",a:0},{l:"Рост есть, но медленный",a:0},{l:"Понимание растёт, а речь — нет",a:1},{l:"Результат стал хуже, ребёнок потерял слова",a:2}],fb:"Рост, даже медленный, — продолжать. Нет изменений или речь не растёт — к специалисту. Потеря слов — сразу к врачу."},
+ {s:"3.3",b:"Оценка",t:"one",q:"За неделю в дневнике: в четверг не занимались (температура), во вторник новых слов не было, но в понедельник появилось «му», в среду — «ам» и «дай», в пятницу — «би-би». Мама расстроена: «Занятия не работают». Оцените её вывод",opts:["Мама права: нужно заниматься по часу в день","Мама права: раз есть пустые дни, занятия бесполезны","Мама не права: за неделю появились 4 новых слова, а пустые дни — это нормально, важна картина за месяц","Мама права: нужно срочно повторить тест"],a:2,fb:"Считайте новые слова за неделю и смотрите на картину за месяц, а не на отдельные дни."}
+];
+const MAX=ITEMS.reduce((a,it)=>a+(it.t==="open"?2:1),0);
+
+/* состояние */
+let S={}; try{ S=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ S={}; }
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
+S.sel=S.sel||{}; S.rate=S.rate||{}; S.ord=S.ord||{}; S.tries=S.tries||0;
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function shuffle(a,seed){ a=a.slice(); let s=seed; for(let i=a.length-1;i>0;i--){ s=(s*9301+49297)%233280; const j=Math.floor(s/233280*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const norm=v=>String(v??"").toLowerCase().replace(/ё/g,"е").replace(/[–—]/g,"-").replace(/[.,!?;:«»"()]/g,"").replace(/\s+/g,"");
+function ord(i){ if(!S.ord[i]){ let o=shuffle(ITEMS[i].order.map((_,k)=>k),53+i*11); if(o.every((v,k)=>v===k)) o=o.slice(1).concat(o[0]); S.ord[i]=o; } return S.ord[i]; }
+function ok(i){ const it=ITEMS[i], v=S.sel[i];
+  if(it.t==="fill") return it.acc.test(norm(v));
+  if(it.t==="tf"||it.t==="cls"||it.t==="match") return it.rows.every((r,ri)=>(v||{})[ri]===r.a);
+  if(it.t==="one") return v===it.a;
+  if(it.t==="many") return (v||[]).slice().sort().join()===it.a.slice().sort().join();
+  if(it.t==="order") return ord(i).every((x,k)=>x===k);
+  return null; }
+function pts(i){ if(!S.tries) return null; if(ITEMS[i].t==="open"){ const r=S.rate[i]; return r==null?null:r; } return ok(i)?1:0; }
+function score(){ return S.tries?ITEMS.reduce((a,_,i)=>a+(pts(i)||0),0):null; }
+function group(f){ const idx=ITEMS.map((it,i)=>f(it)?i:-1).filter(i=>i>=0); return {got:S.tries?idx.reduce((a,i)=>a+(pts(i)||0),0):null,max:idx.reduce((a,i)=>a+(ITEMS[i].t==="open"?2:1),0)}; }
+function missing(text,keys){ const t=String(text||"").toLowerCase(); return keys.filter(k=>!k.k.some(w=>t.includes(w))); }
+const cell=v=>`<td class="num">${v.max===0||v.got==null?"—":v.got+"/"+v.max}</td>`;
+
+/* отрисовка */
+function reveal(it){
+  if(it.t==="fill") return ` Правильный ответ: ${esc(it.ans)}.`;
+  if(it.t==="one") return ` Правильный ответ: ${esc(it.opts[it.a])}.`;
+  if(it.t==="many") return ` Верные ответы: ${it.a.map(k=>esc(it.opts[k])).join("; ")}.`;
+  if(it.t==="order") return ` Правильный порядок: ${it.order.map(esc).join(" → ")}.`;
+  return " Верные ответы подписаны в строках.";
+}
+function card(it,i){
+  const tries=S.tries, rv=tries>=2, v=S.sel[i], good=tries&&it.t!=="open"?ok(i):null, dis=rv?"disabled":"";
+  let body="";
+  if(it.t==="fill") body=`<label class="sr" for="f${i}">Ответ</label><input id="f${i}" type="text" data-fill="${i}" value="${esc(v||"")}" autocomplete="off" ${rv?"readonly":""} style="max-width:24rem">`;
+  if((it.t==="tf"||it.t==="cls")&&it.labels.length>2) body=`<div class="tw"><table><tbody>${it.rows.map((r,ri)=>{ const cur=(v||{})[ri], rok=tries?cur===r.a:null;
+    return `<tr class="${rok===null?"":rok?"good":"bad"}"><td>${esc(r.l)}</td><td><select data-row="${i}" data-r="${ri}" aria-label="${esc(r.l)}" ${dis}><option value="">— выберите —</option>${it.labels.map((l,li)=>`<option value="${li}" ${cur===li?"selected":""}>${esc(l)}</option>`).join("")}</select>${rv&&!rok?`<div class="right">Верно: ${esc(it.labels[r.a])}</div>`:""}</td></tr>`; }).join("")}</tbody></table></div>`;
+  else if(it.t==="tf"||it.t==="cls") body=`<div class="tw"><table><thead><tr><th>${it.t==="cls"?"":"Утверждение"}</th>${it.labels.map(l=>`<th class="c">${esc(l)}</th>`).join("")}</tr></thead><tbody>${it.rows.map((r,ri)=>{ const cur=(v||{})[ri], rok=tries?cur===r.a:null;
+    return `<tr class="${rok===null?"":rok?"good":"bad"}"><td>${esc(r.l)}${rv&&!rok?`<div class="right">Верно: ${esc(it.labels[r.a])}</div>`:""}</td>${it.labels.map((l,li)=>`<td class="c"><input type="radio" name="r${i}-${ri}" data-row="${i}" data-r="${ri}" value="${li}" ${cur===li?"checked":""} ${dis} aria-label="${esc(r.l)}: ${esc(l)}"></td>`).join("")}</tr>`; }).join("")}</tbody></table></div>`;
+  if(it.t==="match"){ const opts=shuffle(it.rows.map(r=>r.a),71+i*3);
+    body=`<div class="tw"><table><tbody>${it.rows.map((r,ri)=>{ const cur=(v||{})[ri]||"", rok=tries?cur===r.a:null;
+      return `<tr class="${rok===null?"":rok?"good":"bad"}"><td>${esc(r.l)}</td><td><select data-match="${i}" data-r="${ri}" aria-label="${esc(r.l)}" ${dis}><option value="">— выберите —</option>${opts.map(o=>`<option ${o===cur?"selected":""}>${esc(o)}</option>`).join("")}</select>${rv&&!rok?`<div class="right">Верно: ${esc(r.a)}</div>`:""}</td></tr>`; }).join("")}</tbody></table></div>`; }
+  if(it.t==="one"||it.t==="many"){ const multi=it.t==="many", idx=shuffle(it.opts.map((_,k)=>k),89+i*7), arr=multi?(v||[]):null;
+    body=`${multi?'<p class="note">Верных ответов может быть несколько.</p>':""}<div class="opts" role="${multi?"group":"radiogroup"}" aria-label="${esc(it.q)}">${idx.map(k=>{ const on=multi?arr.includes(k):v===k, right=multi?it.a.includes(k):it.a===k;
+      const cls=tries&&on?(right?"good":"bad"):(rv&&right?"miss":"");
+      return `<label class="opt ${cls}"><input type="${multi?"checkbox":"radio"}" name="o${i}" data-opt="${i}" value="${k}" ${on?"checked":""} ${dis}><span>${esc(it.opts[k])}</span></label>`; }).join("")}</div>`; }
+  if(it.t==="order"){ const o=ord(i);
+    body=`<p class="note">Меняйте порядок кнопками ↑ и ↓.</p><ol class="seq" aria-label="${esc(it.q)}">${o.map((x,k)=>`<li class="${good===null?"":(x===k?"good":"bad")}"><span class="n">${k+1}</span><span class="t">${esc(it.order[x])}</span><span class="mv"><button type="button" data-mv="${i}" data-k="${k}" data-d="-1" aria-label="Поднять «${esc(it.order[x])}»" ${k===0||rv?"disabled":""}>↑</button><button type="button" data-mv="${i}" data-k="${k}" data-d="1" aria-label="Опустить «${esc(it.order[x])}»" ${k===o.length-1||rv?"disabled":""}>↓</button></span></li>`).join("")}</ol>`; }
+  if(it.t==="open"){ const miss=tries?missing(v,it.keys):[];
+    body=`<label class="sr" for="t${i}">Ваш ответ</label><textarea id="t${i}" data-fill="${i}" ${tries?"readonly":""}>${esc(v||"")}</textarea>${tries?`${miss.length?`<div class="fb bad">Проверьте, раскрыто ли: ${miss.map(m=>esc(m.h)).join("; ")}. ${esc(it.fb)}</div>`:`<div class="fb good">Ключевые элементы на месте.</div>`}<div class="model"><b>Образец:</b> ${esc(it.model)}</div>
+     <div class="rate" role="radiogroup" aria-label="Оценка ответа №${i+1}"><span>Моя оценка:</span>${[0,1,2].map(x=>`<label><input type="radio" name="rt${i}" data-rate="${i}" value="${x}" ${S.rate[i]===x?"checked":""}> ${x}</label>`).join("")}<span class="note">2 — как в образце, 1 — частично, 0 — не раскрыто</span></div>`:""}`; }
+  const fb=good===null?"":good?`<div class="fb good" role="status">Верно. ${esc(it.fb)}</div>`:`<div class="fb bad" role="status">Есть ошибки. ${esc(it.fb)}${rv?reveal(it):""}</div>`;
+  return `<section class="card"><div class="card-h"><div><div class="tags"><span class="tag">${it.s}</span><span class="tag">Блум: ${esc(it.b)}</span><span class="tag">${TYPES[it.t]}</span></div><h3>№${i+1}. ${esc(it.q)}</h3></div>${sayBtn(i)}</div>${body}${fb}</section>`;
+}
+function page(){
+  const tries=S.tries, rv=tries>=2, sc=score(), unrated=tries?ITEMS.map((it,i)=>it.t==="open"&&S.rate[i]==null?1:0).reduce((a,b)=>a+b,0):0;
+  const pill=sc==null?"":`<span class="pill ${sc>=PASS?"ok":"no"}">${sc} / ${MAX} · ${sc>=PASS?"зачёт":"нет зачёта"}</span>`;
+  return `<h1>Контрольные вопросы по главе 3 · крупный шрифт</h1>
+  <p>Версия с крупным шрифтом для 6 вопросов урока 3.4 на Stepik. Вопросы и ответы те же, что в курсе: по два вопроса на каждый подпункт 3.1, 3.2 и 3.3.</p>
+  <div class="card"><b>Для родителей с нарушением зрения или трудностями чтения.</b> Кнопка «Крупный шрифт» вверху увеличивает текст. Всё можно сделать с клавиатуры: Tab — следующий элемент, пробел — выбрать, стрелки — переключать варианты.</div>
+  <div class="card-h"><span class="note">Попытка ${Math.min(tries+1,2)} из 2 · каждый вопрос — 1 балл · зачёт от ${PASS} из ${MAX}</span>${pill}</div>
+  ${["3.1","3.2","3.3"].map(sub=>`<h2>${sub} ${esc(SUBS[sub])}</h2>${ITEMS.map((it,i)=>it.s===sub?card(it,i):"").join("")}`).join("")}
+  <div class="actions">${rv?`<button class="btn" type="button" data-again="1">Пройти заново</button><span class="note">Попытки закончились, показаны верные ответы.${unrated?` Осталось оценить открытых ответов: ${unrated}.`:""}</span>`:`<button class="btn primary" type="button" data-check="1">${tries?"Проверить ещё раз":"Проверить"}</button><span class="note">${tries?`Исправьте ответы, отмеченные красным.${unrated?` Оцените открытые ответы по образцу (осталось: ${unrated}).`:""}`:"После проверки ошибки будут отмечены красным."}</span>`}</div>
+  ${tries?`<section class="card"><h3>Результат по уровням Блума</h3><div class="tw"><table><thead><tr><th>Уровень</th>${["3.1","3.2","3.3"].map(k=>`<th class="num">${k}</th>`).join("")}<th class="num">Всего</th></tr></thead><tbody>${BLOOM.filter(lv=>group(it=>it.b===lv).max>0).map(lv=>`<tr><td>${lv}</td>${["3.1","3.2","3.3"].map(k=>cell(group(it=>it.s===k&&it.b===lv))).join("")}${cell(group(it=>it.b===lv))}</tr>`).join("")}<tr><td><b>Всего</b></td>${["3.1","3.2","3.3"].map(k=>cell(group(it=>it.s===k))).join("")}${cell(group(()=>true))}</tr></tbody></table></div>
+   <div class="actions"><button class="btn" type="button" id="copyRes">Скопировать результаты</button><span class="note">Можно отправить педагогу сообщением или вставить в шаг Stepik.</span></div><textarea class="hidden" id="copyBox" readonly aria-label="Результаты"></textarea></section>`:""}`;
+}
+function asText(){ const sc=score(), f=v=>v.got==null?"—":`${v.got}/${v.max}`;
+  return [`Глава 3 · контрольные вопросы`,`Дата: ${new Date().toLocaleString("ru-RU")}`,`Итог: ${sc??"—"} из ${MAX} (${sc!=null&&sc>=PASS?"зачёт":"нет зачёта"})`,
+   ...["3.1","3.2","3.3"].map(k=>`${k} ${SUBS[k]}: ${f(group(it=>it.s===k))}`),...BLOOM.filter(lv=>group(it=>it.b===lv).max>0).map(lv=>`${lv}: ${f(group(it=>it.b===lv))}`),
+   ...ITEMS.map((it,i)=>it.t==="open"?`Открытый ответ №${i+1}: ${S.sel[i]||"—"}`:null).filter(Boolean)].join("\n"); }
+
+/* озвучка */
+const canSpeak=false; let speaking=null;
+const sayBtn=i=>canSpeak?`<button class="btn" type="button" data-say="${i}" aria-pressed="${speaking===i}">${speaking===i?"Остановить":"Слушать"}</button>`:"";
+function sayText(i){ const it=ITEMS[i]; let t=`Вопрос ${i+1}. ${TYPES[it.t]}. Уровень: ${it.b}. ${it.q}.`;
+  if(it.t==="one"||it.t==="many") t+=(it.t==="many"?" Верных ответов может быть несколько.":"")+" Варианты: "+it.opts.join(". ")+".";
+  if(it.t==="tf"||it.t==="cls") t+=` Для каждой строки выберите: ${it.labels.join(" или ")}. `+it.rows.map(r=>r.l).join(". ")+".";
+  if(it.t==="match") t+=" "+it.rows.map(r=>r.l).join(". ")+". Варианты в списке: "+it.rows.map(r=>r.a).join(". ")+".";
+  if(it.t==="order") t+=" Сейчас порядок такой: "+ord(i).map((v,k)=>`${k+1}: ${it.order[v]}`).join(". ")+".";
+  if(it.t==="open"&&S.tries) t+=" Образец ответа: "+it.model;
+  return t; }
+const ruVoice=()=>(speechSynthesis.getVoices()||[]).find(x=>/^ru/i.test(x.lang));
+function speak(text,onend){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang="ru-RU"; u.rate=.95; const v=ruVoice(); if(v) u.voice=v; if(onend) u.onend=u.onerror=onend; speechSynthesis.speak(u); }catch(e){} }
+function say(i){ if(!canSpeak) return; if(speaking===i){ try{speechSynthesis.cancel();}catch(e){} speaking=null; updSay(); return; }
+  speaking=i; updSay(); speak(sayText(i),()=>{ if(speaking===i){ speaking=null; updSay(); } }); }
+function updSay(){ document.querySelectorAll("[data-say]").forEach(b=>{ const on=+b.dataset.say===speaking; b.setAttribute("aria-pressed",on); b.textContent=on?"Остановить":"Слушать"; }); }
+function summary(){ const auto=ITEMS.map((it,i)=>it.t!=="open"?i:-1).filter(i=>i>=0), bad=auto.filter(i=>!ok(i)).map(i=>i+1);
+  return `Верно ${auto.length-bad.length} из ${auto.length} закрытых вопросов.`+(bad.length?` Есть ошибки в вопросах: ${bad.join(", ")}.`:" Все закрытые вопросы верны.")+""; }
+function announce(t){ document.getElementById("live").textContent=t; if(S._a11y&&canSpeak) speak(t); }
+
+function render(keep){ const y=window.scrollY; if(!keep){ try{ canSpeak&&speechSynthesis.cancel(); }catch(e){} speaking=null; } document.getElementById("main").innerHTML=page(); if(keep) window.scrollTo(0,y); }
+const rerender=()=>render(true);
+document.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; const d=b.dataset;
+  if(d.say!=null){ say(+d.say); return; }
+  if(d.mv!=null){ const o=ord(+d.mv), k=+d.k, j=k+(+d.d); [o[k],o[j]]=[o[j],o[k]]; save(); rerender();
+    const nb=document.querySelector(`[data-mv="${d.mv}"][data-k="${j}"][data-d="${d.d}"]`)||document.querySelector(`[data-mv="${d.mv}"][data-k="${j}"]`); if(nb&&!nb.disabled) nb.focus(); return; }
+  if(d.check){ S.tries=(S.tries||0)+1; save(); rerender(); announce(summary()); return; }
+  if(d.again){ const a=S._a11y; S={_a11y:a,sel:{},rate:{},ord:{},tries:0}; save(); render(); window.scrollTo(0,0); return; }
+  if(b.id==="copyRes"){ const box=document.getElementById("copyBox"), t=asText(); const fb=()=>{ box.value=t; box.classList.remove("hidden"); box.select(); };
+    try{ navigator.clipboard.writeText(t).then(()=>{ b.textContent="Скопировано"; },fb); }catch(err){ fb(); } }
+});
+document.addEventListener("change",e=>{ const t=e.target,d=t.dataset;
+  if(d.row!=null){ S.sel[d.row]=S.sel[d.row]||{}; S.sel[d.row][d.r]=t.value===""?undefined:+t.value; save(); }
+  if(d.match!=null){ S.sel[d.match]=S.sel[d.match]||{}; S.sel[d.match][d.r]=t.value; save(); }
+  if(d.opt!=null){ const k=+t.value; if(t.type==="checkbox"){ const a=(S.sel[d.opt]||[]).filter(x=>x!==k); if(t.checked) a.push(k); S.sel[d.opt]=a; } else S.sel[d.opt]=k; save(); }
+  if(d.rate!=null){ S.rate[d.rate]=+t.value; save(); rerender(); }
+});
+document.addEventListener("input",e=>{ const d=e.target.dataset; if(d.fill!=null){ S.sel[d.fill]=e.target.value; save(); } });
+document.getElementById("reset").addEventListener("click",ev=>{ const b=ev.currentTarget; if(b.dataset.sure){ const a=S._a11y; S={_a11y:a,sel:{},rate:{},ord:{},tries:0}; save(); delete b.dataset.sure; b.textContent="Начать заново"; render(); window.scrollTo(0,0); }
+  else { b.dataset.sure="1"; b.textContent="Точно стереть все ответы?"; setTimeout(()=>{ delete b.dataset.sure; b.textContent="Начать заново"; },4000); } });
+const a11y=document.getElementById("a11y");
+const setA11y=on=>{ document.documentElement.classList.toggle("a11y",on); a11y.setAttribute("aria-pressed",on?"true":"false"); };
+setA11y(!!S._a11y);
+a11y.addEventListener("click",()=>{ S._a11y=!S._a11y; save(); setA11y(S._a11y); rerender();  });
+render();
+</script>
+</body>
+</html>
