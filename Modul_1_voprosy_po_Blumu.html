@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Глава 1: контрольные вопросы — версия с режимом ООП</title>
+<title>Глава 1: контрольные вопросы — версия с крупным шрифтом</title>
 <style>
 :root{--bg:#faf7f0;--card:#fff;--ink:#1f2328;--muted:#5b6470;--line:#ddd6c8;--accent:#2f6f4f;--accent-ink:#fff;--good:#1d7a46;--good-soft:#e5f4ea;--bad:#b3261e;--bad-soft:#fbe9e7;--fs:17px}
-html.a11y{--bg:#fff;--card:#fff;--ink:#000;--muted:#222;--line:#000;--accent:#003d99;--good:#005a1e;--good-soft:#d7f5e0;--bad:#9b0000;--bad-soft:#ffe0e0;--fs:20px}
+html.a11y{--fs:22px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 html.a11y body{font-weight:500}
@@ -22,13 +22,12 @@ h3{font-size:1.05em;margin:6px 0 10px}
 .btn:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:3px solid #f0a000;outline-offset:2px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
-html.a11y .card{border-width:2px}
 .card-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
 .tag{font-size:.78em;border:1px solid var(--line);border-radius:99px;padding:1px 9px;color:var(--muted)}
 .note{color:var(--muted);font-size:.9em}
 table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-td.c,th.c{text-align:center}td.num,th.num{text-align:right}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}td.c,th.c{text-align:center}td.num,th.num{text-align:right;white-space:nowrap}
 tr.good td{background:var(--good-soft)}tr.bad td{background:var(--bad-soft)}
 input[type=text],textarea,select{font:inherit;width:100%;border:2px solid var(--line);border-radius:8px;padding:.4em .6em;background:var(--card);color:var(--ink)}
 textarea{min-height:6em}
@@ -56,9 +55,9 @@ footer{color:var(--muted);font-size:.85em;padding:24px 16px 40px}
 </head>
 <body>
 <header><div class="wrap">
-  <p class="logo">Модуль 1 · Контрольные вопросы по Блуму<small>Курс «Речь ребёнка от 0 до 3 лет» для родителей</small></p>
+  <p class="logo">Глава 1 · Контрольные вопросы · крупный шрифт<small>Курс «Речь ребёнка от 0 до 3 лет» для родителей</small></p>
   <div class="actions" style="margin:0">
-    <button class="btn" id="a11y" type="button" aria-pressed="false">Режим ООП: крупный шрифт и озвучка</button>
+    <button class="btn" id="a11y" type="button" aria-pressed="false">Крупный шрифт</button>
     <button class="btn" id="reset" type="button">Начать заново</button>
   </div>
 </div></header>
@@ -102,7 +101,7 @@ function pts(i){ if(!S.tries) return null; if(ITEMS[i].t==="open"){ const r=S.ra
 function score(){ return S.tries?ITEMS.reduce((a,_,i)=>a+(pts(i)||0),0):null; }
 function group(f){ const idx=ITEMS.map((it,i)=>f(it)?i:-1).filter(i=>i>=0); return {got:S.tries?idx.reduce((a,i)=>a+(pts(i)||0),0):null,max:idx.reduce((a,i)=>a+(ITEMS[i].t==="open"?2:1),0)}; }
 function missing(text,keys){ const t=String(text||"").toLowerCase(); return keys.filter(k=>!k.k.some(w=>t.includes(w))); }
-const cell=v=>`<td class="num">${v.got==null?"—":v.got+" / "+v.max}</td>`;
+const cell=v=>`<td class="num">${v.max===0||v.got==null?"—":v.got+"/"+v.max}</td>`;
 
 /* отрисовка */
 function reveal(it){
@@ -116,11 +115,13 @@ function card(it,i){
   const tries=S.tries, rv=tries>=2, v=S.sel[i], good=tries&&it.t!=="open"?ok(i):null, dis=rv?"disabled":"";
   let body="";
   if(it.t==="fill") body=`<label class="sr" for="f${i}">Ответ</label><input id="f${i}" type="text" data-fill="${i}" value="${esc(v||"")}" autocomplete="off" ${rv?"readonly":""} style="max-width:24rem">`;
-  if(it.t==="tf"||it.t==="cls") body=`<table><thead><tr><th>${it.t==="cls"?"Наблюдение":"Утверждение"}</th>${it.labels.map(l=>`<th class="c">${esc(l)}</th>`).join("")}</tr></thead><tbody>${it.rows.map((r,ri)=>{ const cur=(v||{})[ri], rok=tries?cur===r.a:null;
-    return `<tr class="${rok===null?"":rok?"good":"bad"}"><td>${esc(r.l)}${rv&&!rok?`<div class="right">Верно: ${esc(it.labels[r.a])}</div>`:""}</td>${it.labels.map((l,li)=>`<td class="c"><input type="radio" name="r${i}-${ri}" data-row="${i}" data-r="${ri}" value="${li}" ${cur===li?"checked":""} ${dis} aria-label="${esc(r.l)}: ${esc(l)}"></td>`).join("")}</tr>`; }).join("")}</tbody></table>`;
+  if((it.t==="tf"||it.t==="cls")&&it.labels.length>2) body=`<div class="tw"><table><tbody>${it.rows.map((r,ri)=>{ const cur=(v||{})[ri], rok=tries?cur===r.a:null;
+    return `<tr class="${rok===null?"":rok?"good":"bad"}"><td>${esc(r.l)}</td><td><select data-row="${i}" data-r="${ri}" aria-label="${esc(r.l)}" ${dis}><option value="">— выберите —</option>${it.labels.map((l,li)=>`<option value="${li}" ${cur===li?"selected":""}>${esc(l)}</option>`).join("")}</select>${rv&&!rok?`<div class="right">Верно: ${esc(it.labels[r.a])}</div>`:""}</td></tr>`; }).join("")}</tbody></table></div>`;
+  else if(it.t==="tf"||it.t==="cls") body=`<div class="tw"><table><thead><tr><th>${it.t==="cls"?"Наблюдение":"Утверждение"}</th>${it.labels.map(l=>`<th class="c">${esc(l)}</th>`).join("")}</tr></thead><tbody>${it.rows.map((r,ri)=>{ const cur=(v||{})[ri], rok=tries?cur===r.a:null;
+    return `<tr class="${rok===null?"":rok?"good":"bad"}"><td>${esc(r.l)}${rv&&!rok?`<div class="right">Верно: ${esc(it.labels[r.a])}</div>`:""}</td>${it.labels.map((l,li)=>`<td class="c"><input type="radio" name="r${i}-${ri}" data-row="${i}" data-r="${ri}" value="${li}" ${cur===li?"checked":""} ${dis} aria-label="${esc(r.l)}: ${esc(l)}"></td>`).join("")}</tr>`; }).join("")}</tbody></table></div>`;
   if(it.t==="match"){ const opts=shuffle(it.rows.map(r=>r.a),71+i*3);
-    body=`<table><tbody>${it.rows.map((r,ri)=>{ const cur=(v||{})[ri]||"", rok=tries?cur===r.a:null;
-      return `<tr class="${rok===null?"":rok?"good":"bad"}"><td>${esc(r.l)}</td><td><select data-match="${i}" data-r="${ri}" aria-label="${esc(r.l)}" ${dis}><option value="">— выберите —</option>${opts.map(o=>`<option ${o===cur?"selected":""}>${esc(o)}</option>`).join("")}</select>${rv&&!rok?`<div class="right">Верно: ${esc(r.a)}</div>`:""}</td></tr>`; }).join("")}</tbody></table>`; }
+    body=`<div class="tw"><table><tbody>${it.rows.map((r,ri)=>{ const cur=(v||{})[ri]||"", rok=tries?cur===r.a:null;
+      return `<tr class="${rok===null?"":rok?"good":"bad"}"><td>${esc(r.l)}</td><td><select data-match="${i}" data-r="${ri}" aria-label="${esc(r.l)}" ${dis}><option value="">— выберите —</option>${opts.map(o=>`<option ${o===cur?"selected":""}>${esc(o)}</option>`).join("")}</select>${rv&&!rok?`<div class="right">Верно: ${esc(r.a)}</div>`:""}</td></tr>`; }).join("")}</tbody></table></div>`; }
   if(it.t==="one"||it.t==="many"){ const multi=it.t==="many", idx=shuffle(it.opts.map((_,k)=>k),89+i*7), arr=multi?(v||[]):null;
     body=`${multi?'<p class="note">Верных ответов может быть несколько.</p>':""}<div class="opts" role="${multi?"group":"radiogroup"}" aria-label="${esc(it.q)}">${idx.map(k=>{ const on=multi?arr.includes(k):v===k, right=multi?it.a.includes(k):it.a===k;
       const cls=tries&&on?(right?"good":"bad"):(rv&&right?"miss":"");
@@ -136,22 +137,22 @@ function card(it,i){
 function page(){
   const tries=S.tries, rv=tries>=2, sc=score(), unrated=tries?ITEMS.map((it,i)=>it.t==="open"&&S.rate[i]==null?1:0).reduce((a,b)=>a+b,0):0;
   const pill=sc==null?"":`<span class="pill ${sc>=PASS?"ok":"no"}">${sc} / ${MAX} · ${sc>=PASS?"зачёт":"нет зачёта"}</span>`;
-  return `<h1>Контрольные вопросы по главе 1 · режим ООП</h1>
-  <p>Версия с режимом ООП для 6 вопросов урока 1.4 на Stepik. Вопросы и ответы те же, что в курсе: по два вопроса на каждый подпункт 1.1, 1.2 и 1.3.</p>
-  <div class="card"><b>Как пользоваться режимом ООП.</b> Кнопка «Режим ООП» вверху включает крупный шрифт и усиленный контраст, а результат проверки зачитывается вслух. Кнопка «Слушать» у каждого вопроса озвучивает вопрос и варианты. Всё можно сделать с клавиатуры: Tab — следующий элемент, пробел — выбрать, стрелки — переключать варианты.</div>
+  return `<h1>Контрольные вопросы по главе 1 · крупный шрифт</h1>
+  <p>Версия с крупным шрифтом для 6 вопросов урока 1.4 на Stepik. Вопросы и ответы те же, что в курсе: по два вопроса на каждый подпункт 1.1, 1.2 и 1.3.</p>
+  <div class="card"><b>Для родителей с нарушением зрения или трудностями чтения.</b> Кнопка «Крупный шрифт» вверху увеличивает текст. Всё можно сделать с клавиатуры: Tab — следующий элемент, пробел — выбрать, стрелки — переключать варианты.</div>
   <div class="card-h"><span class="note">Попытка ${Math.min(tries+1,2)} из 2 · каждый вопрос — 1 балл · зачёт от ${PASS} из ${MAX}</span>${pill}</div>
   ${["1.1","1.2","1.3"].map(sub=>`<h2>${sub} ${esc(SUBS[sub])}</h2>${ITEMS.map((it,i)=>it.s===sub?card(it,i):"").join("")}`).join("")}
   <div class="actions">${rv?`<button class="btn" type="button" data-again="1">Пройти заново</button><span class="note">Попытки закончились, показаны верные ответы.${unrated?` Осталось оценить открытых ответов: ${unrated}.`:""}</span>`:`<button class="btn primary" type="button" data-check="1">${tries?"Проверить ещё раз":"Проверить"}</button><span class="note">${tries?`Исправьте ответы, отмеченные красным.${unrated?` Оцените открытые ответы по образцу (осталось: ${unrated}).`:""}`:"После проверки ошибки будут отмечены красным."}</span>`}</div>
-  ${tries?`<section class="card"><h3>Результат по уровням Блума</h3><table><thead><tr><th>Уровень</th>${["1.1","1.2","1.3"].map(k=>`<th class="num">${k}</th>`).join("")}<th class="num">Всего</th></tr></thead><tbody>${BLOOM.map(lv=>`<tr><td>${lv}</td>${["1.1","1.2","1.3"].map(k=>cell(group(it=>it.s===k&&it.b===lv))).join("")}${cell(group(it=>it.b===lv))}</tr>`).join("")}<tr><td><b>Всего</b></td>${["1.1","1.2","1.3"].map(k=>cell(group(it=>it.s===k))).join("")}${cell(group(()=>true))}</tr></tbody></table>
+  ${tries?`<section class="card"><h3>Результат по уровням Блума</h3><div class="tw"><table><thead><tr><th>Уровень</th>${["1.1","1.2","1.3"].map(k=>`<th class="num">${k}</th>`).join("")}<th class="num">Всего</th></tr></thead><tbody>${BLOOM.filter(lv=>group(it=>it.b===lv).max>0).map(lv=>`<tr><td>${lv}</td>${["1.1","1.2","1.3"].map(k=>cell(group(it=>it.s===k&&it.b===lv))).join("")}${cell(group(it=>it.b===lv))}</tr>`).join("")}<tr><td><b>Всего</b></td>${["1.1","1.2","1.3"].map(k=>cell(group(it=>it.s===k))).join("")}${cell(group(()=>true))}</tr></tbody></table></div>
    <div class="actions"><button class="btn" type="button" id="copyRes">Скопировать результаты</button><span class="note">Можно отправить педагогу сообщением или вставить в шаг Stepik.</span></div><textarea class="hidden" id="copyBox" readonly aria-label="Результаты"></textarea></section>`:""}`;
 }
 function asText(){ const sc=score(), f=v=>v.got==null?"—":`${v.got}/${v.max}`;
   return [`Модуль 1 · вопросы по Блуму`,`Дата: ${new Date().toLocaleString("ru-RU")}`,`Итог: ${sc??"—"} из ${MAX} (${sc!=null&&sc>=PASS?"зачёт":"нет зачёта"})`,
-   ...["1.1","1.2","1.3"].map(k=>`${k} ${SUBS[k]}: ${f(group(it=>it.s===k))}`),...BLOOM.map(lv=>`${lv}: ${f(group(it=>it.b===lv))}`),
+   ...["1.1","1.2","1.3"].map(k=>`${k} ${SUBS[k]}: ${f(group(it=>it.s===k))}`),...BLOOM.filter(lv=>group(it=>it.b===lv).max>0).map(lv=>`${lv}: ${f(group(it=>it.b===lv))}`),
    ...ITEMS.map((it,i)=>it.t==="open"?`Открытый ответ №${i+1}: ${S.sel[i]||"—"}`:null).filter(Boolean)].join("\n"); }
 
 /* озвучка */
-const canSpeak="speechSynthesis" in window; let speaking=null;
+const canSpeak=false; let speaking=null;
 const sayBtn=i=>canSpeak?`<button class="btn" type="button" data-say="${i}" aria-pressed="${speaking===i}">${speaking===i?"Остановить":"Слушать"}</button>`:"";
 function sayText(i){ const it=ITEMS[i]; let t=`Вопрос ${i+1}. ${TYPES[it.t]}. Уровень: ${it.b}. ${it.q}.`;
   if(it.t==="one"||it.t==="many") t+=(it.t==="many"?" Верных ответов может быть несколько.":"")+" Варианты: "+it.opts.join(". ")+".";
@@ -181,7 +182,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b
     try{ navigator.clipboard.writeText(t).then(()=>{ b.textContent="Скопировано"; },fb); }catch(err){ fb(); } }
 });
 document.addEventListener("change",e=>{ const t=e.target,d=t.dataset;
-  if(d.row!=null){ S.sel[d.row]=S.sel[d.row]||{}; S.sel[d.row][d.r]=+t.value; save(); }
+  if(d.row!=null){ S.sel[d.row]=S.sel[d.row]||{}; S.sel[d.row][d.r]=t.value===""?undefined:+t.value; save(); }
   if(d.match!=null){ S.sel[d.match]=S.sel[d.match]||{}; S.sel[d.match][d.r]=t.value; save(); }
   if(d.opt!=null){ const k=+t.value; if(t.type==="checkbox"){ const a=(S.sel[d.opt]||[]).filter(x=>x!==k); if(t.checked) a.push(k); S.sel[d.opt]=a; } else S.sel[d.opt]=k; save(); }
   if(d.rate!=null){ S.rate[d.rate]=+t.value; save(); rerender(); }
@@ -192,7 +193,7 @@ document.getElementById("reset").addEventListener("click",ev=>{ const b=ev.curre
 const a11y=document.getElementById("a11y");
 const setA11y=on=>{ document.documentElement.classList.toggle("a11y",on); a11y.setAttribute("aria-pressed",on?"true":"false"); };
 setA11y(!!S._a11y);
-a11y.addEventListener("click",()=>{ S._a11y=!S._a11y; save(); setA11y(S._a11y); rerender(); announce(S._a11y?"Режим для обучающихся с особыми образовательными потребностями включён.":"Режим ООП выключен."); });
+a11y.addEventListener("click",()=>{ S._a11y=!S._a11y; save(); setA11y(S._a11y); rerender();  });
 render();
 </script>
 </body>
